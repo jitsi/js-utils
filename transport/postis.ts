@@ -125,6 +125,12 @@ export default class Postis {
         if (this.allowedOrigin && event.origin !== this.allowedOrigin) {
             return;
         }
+
+        // Only the window this instance talks to can talk back. Without this check any other window that holds a
+        // reference to the listening window (e.g. another frame on the same page) can post messages in the scope.
+        if (event.source !== this.targetWindow) {
+            return;
+        }
         
         let data: MessageData | null;
         try {
